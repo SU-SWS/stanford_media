@@ -1,5 +1,12 @@
 # Stanford Media
 
+11.5.6
+--------------------------------------------------------------------------------
+_Release Date: 2026-12-09_
+
+- Fix phpcs and PHPStan findings and fail CI on them
+- Replace github actions tests with shared test runner
+
 11.5.5
 --------------------------------------------------------------------------------
 _Release Date: 2026-09-29_
