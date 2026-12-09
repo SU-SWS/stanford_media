@@ -37,6 +37,39 @@ abstract class StanfordMediaTestBase extends KernelTestBase {
   protected $mediaType;
 
   /**
+   * This test's own temporary directory.
+   *
+   * @var string
+   */
+  protected $tempDirectory;
+
+  /**
+   * {@inheritDoc}
+   */
+  protected function setUpFilesystem() {
+    parent::setUpFilesystem();
+    // Give each test its own temporary:// directory. The tests copy, upload and
+    // delete temporary://testfile.txt, so tests running in parallel would
+    // otherwise share and remove each other's file. It has to be a real
+    // directory, not vfs, because dropzonejs calls stat() on the uploads.
+    $this->tempDirectory = sys_get_temp_dir() . '/stanford_media_' . $this->databasePrefix;
+    if (!is_dir($this->tempDirectory)) {
+      mkdir($this->tempDirectory, 0775, TRUE);
+    }
+    $this->setSetting('file_temp_path', $this->tempDirectory);
+  }
+
+  /**
+   * {@inheritDoc}
+   */
+  protected function tearDown(): void {
+    if ($this->tempDirectory && is_dir($this->tempDirectory)) {
+      \Drupal::service('file_system')->deleteRecursive($this->tempDirectory);
+    }
+    parent::tearDown();
+  }
+
+  /**
    * {@inheritDoc}
    */
   protected function setUp(): void {
