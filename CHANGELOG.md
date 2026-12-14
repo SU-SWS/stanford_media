@@ -1,5 +1,11 @@
 # Stanford Media
 
+11.5.7
+--------------------------------------------------------------------------------
+_Release Date: 2026-12-14_
+- Replace user_role_grant_permissions(), deprecated in Drupal 11.5, and stop counting core form properties in the upload form test
+- Label pull requests major, minor or patch from the info.yml version change (#188)
+
 11.5.6
 --------------------------------------------------------------------------------
 _Release Date: 2026-12-09_
