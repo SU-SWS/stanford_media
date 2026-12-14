@@ -95,8 +95,8 @@ class EmbeddableFormatterTest extends KernelTestBase {
       ->method('request')
       ->willReturnCallback([$this, 'getOembedCallback']);
     $this->client
-      ->method('__call')
-      ->willReturnCallback([$this, 'getMagicMethodCallback']);
+      ->method('get')
+      ->willReturnCallback([$this, 'getCallback']);
 
     \Drupal::getContainer()->set('http_client', $this->client);
 
@@ -235,10 +235,10 @@ class EmbeddableFormatterTest extends KernelTestBase {
   }
 
   /**
-   * Callback for guzzle _call magic method.
+   * Mock callback for the http client get() method.
    */
-  public function getMagicMethodCallback($method, $args) {
-    return $this->getOembedCallback($method, $args[0], []);
+  public function getCallback($url, array $options = []) {
+    return $this->getOembedCallback('GET', $url, $options);
   }
 
   /**

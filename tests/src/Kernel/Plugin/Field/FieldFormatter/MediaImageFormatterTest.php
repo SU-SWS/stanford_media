@@ -141,7 +141,9 @@ class MediaImageFormatterTest extends KernelTestBase {
       'id' => 'anonymous',
       'label' => 'anonymous',
     ])->save();
-    user_role_grant_permissions('anonymous', ['view media']);
+    Role::load('anonymous')
+      ->grantPermission('view media')
+      ->save();
   }
 
   /**

@@ -1,5 +1,12 @@
 # Stanford Media
 
+11.5.7
+--------------------------------------------------------------------------------
+_Release Date: 2026-12-14_
+- Replace user_role_grant_permissions(), deprecated in Drupal 11.5, and stop counting core form properties in the upload form test
+- Mock the http client get() method instead of __call(), which Guzzle 8 removed
+- Label pull requests major, minor or patch from the info.yml version change (#188)
+
 11.5.6
 --------------------------------------------------------------------------------
 _Release Date: 2026-12-09_

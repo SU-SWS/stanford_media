@@ -4,6 +4,7 @@ namespace Drupal\Tests\stanford_media\Kernel\Form;
 
 use Drupal\Component\Render\MarkupInterface;
 use Drupal\Core\Form\FormState;
+use Drupal\Core\Render\Element;
 use Drupal\file\Entity\File;
 use Drupal\media\Entity\Media;
 use Drupal\media_duplicate_validation\Plugin\MediaDuplicateValidationManager;
@@ -78,7 +79,13 @@ class MediaLibraryFileUploadFormTest extends StanfordMediaTestBase {
 
     $form_state->set('media_library_state', $media_library_state);
     $form = \Drupal::formBuilder()->buildForm($this->formArg, $form_state);
-    $this->assertCount(30, $form);
+    $this->assertEqualsCanonicalizing([
+      'status_messages',
+      'container',
+      'current_selection',
+      'form_build_id',
+      'form_id',
+    ], Element::children($form));
     $this->assertArrayHasKey('dropzone', $form['container']);
 
     /** @var \Drupal\stanford_media\Form\MediaLibraryFileUploadForm $form_object */
