@@ -102,7 +102,9 @@ class MultiMediaFormatterTest extends KernelTestBase {
     ])->save();
 
     // Gotta see something.
-    user_role_grant_permissions('anonymous', ['view media']);
+    Role::load('anonymous')
+      ->grantPermission('view media')
+      ->save();
 
     // Create Image Styles.
     ImageStyle::create(['name' => 'large', 'label' => 'Large'])->save();
